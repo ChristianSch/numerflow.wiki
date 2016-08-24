@@ -125,6 +125,18 @@ curl -X PUT --upload-file data/24_08_2016_Bernoulli_NB__a_0_64__bin_0_23.csv  'h
 * Connection #0 to host numerai-production-uploads.s3-us-west-1.amazonaws.com left intact
 ```
 
+The second result:
+```
+>>> with open('/Users/nexus/Documents/Development/numerflow/24_08_2016_Bernoulli_NB__a_0_64__bin_0_23.csv', 'rb') as fp:
+...     res = requests.put(req['signedRequest'], data=fp)
+...     print res.text
+```
+->
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>NotImplemented</Code><Message>A header you provided implies functionality that is not implemented</Message><Header>Transfer-Encoding</Header><RequestId>XXXXXXXXXXXXXXXX</RequestId><HostId>g0qROMYORHDueGfcUGbxXY6vdIzrivLTyu9J7w2x+TX1Kv5qRwuJkrX1TkWogamvtifwZyl/Z08=</HostId></Error>
+```
+
 3. Submit predictions
 ```
 requests.post('https://api.numer.ai/submissions', data={'competition_id': 'X', 'dataset_id': 'X…X', 'filename': 'foo.csv'})
