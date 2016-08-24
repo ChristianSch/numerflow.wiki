@@ -84,6 +84,17 @@ with open('/Users/foobar/Documents/Development/numerflow/24_08_2016_Bernoulli_NB
     print res.text
 ```
 
+-> result
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>SignatureDoesNotMatch</Code><Message>The request signature we calculated does not match the signature you provided. Check your key and signing method.</Message><AWSAccessKeyId>XXXXXXXXXXXXXXXXXXXX</AWSAccessKeyId><StringToSign>PUT
+
+text/csv
+1472071578
+x-amz-acl:bucket-owner-full-control
+/numerai-production-uploads/rogue/XXXXXXXXXXXX-24_08_2016_Bernoulli_NB__a_0_64__bin_0_23.csv</StringToSign><SignatureProvided>XXXXXXXXXXXXXXXXXX/XXXXXXXX=</SignatureProvided><StringToSignBytes>50 55 54 0a 0a 74 65 78 74 2f 63 73 76 0a 31 34 37 32 30 37 31 35 37 38 0a 78 2d 61 6d 7a 2d 61 63 6c 3a 62 75 63 6b 65 74 2d 6f 77 6e 65 72 2d 66 75 6c 6c 2d 63 6f 6e 74 72 6f 6c 0a 2f 6e 75 6d 65 72 61 69 2d 70 72 6f 64 75 63 74 69 6f 6e 2d 75 70 6c 6f 61 64 73 2f 72 6f 67 75 65 2f 68 37 49 39 4c 45 61 6b 78 45 6c 46 2d 32 34 5f 30 38 5f 32 30 31 36 5f 42 65 72 6e 6f 75 6c 6c 69 5f 4e 42 5f 5f 61 5f 30 5f 36 34 5f 5f 62 69 6e 5f 30 5f 32 33 2e 63 73 76</StringToSignBytes><RequestId>XXXXXXXXXXXXXXXX</RequestId><HostId>XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/XXXXXXXXXXXXXXXXXXXXXX=</HostId></Error>
+```
+
 3. Submit predictions
 ```
 requests.post('https://api.numer.ai/submissions', data={'competition_id': 'X', 'dataset_id': 'X…X', 'filename': 'foo.csv'})
