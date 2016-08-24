@@ -61,3 +61,23 @@ result:
 ```
 {u'username': u'rogue', u'rewards': [{u'start_date': u'2016-08-04T00:00:00.000Z', u'end_date': u'2016-08-11T00:00:00.000Z', u'earned': 0}], u'followed': False, u'created': u'2016-06-22T08:01:18.000Z', u'withdrawals': [], u'notifications': True, u'followers': 0, u'earnings': 0, u'balance': {u'claimed': 0, u'unclaimed': 0, u'withdrawal': 0}, u'_id': u'576a45ce1bf7c40f0063a961', u'submissions': [{u'filename': u'24_08_2016_Bernoulli_NB__a_0_64__bin_0_23.csv', u'accuracy_score': u'0.69478', u'_id': u'57bde0a4d996970f0027c7d7', u'metric': u'LOGLOSS', u'created': u'2016-08-24T18:00:04.755Z'}, {u'filename': u'tpot_nb_alpha_64_bin_0_23.csv', u'accuracy_score': u'0.69390', u'_id': u'57a49bd1c5ddad0f004b873f', u'metric': u'LOGLOSS', u'created': u'2016-08-05T13:59:48.696Z'}, {u'filename': u'predicted_gbc.csv', u'accuracy_score': u'0.69227', u'_id': u'5770de688f555e0f00e9c11b', u'metric': u'LOGLOSS', u'created': u'2016-06-27T08:06:02.242Z'}, {u'filename': u'predicted_rfc_500_0_5.csv', u'accuracy_score': u'0.69328', u'_id': u'5770de3b8f555e0f00e9c119', u'metric': u'LOGLOSS', u'created': u'2016-06-27T08:05:17.204Z'}, {u'filename': u'predicted_gbc.csv', u'accuracy_score': u'0.69227', u'_id': u'576aac771bf7c40f0063a994', u'metric': u'LOGLOSS', u'created': u'2016-06-22T15:19:20.842Z'}, {u'filename': u'predicted_rfc.csv', u'accuracy_score': u'0.69851', u'_id': u'576a6a43a5834b0f006de82f', u'metric': u'LOGLOSS', u'created': u'2016-06-22T10:36:53.358Z'}, {u'filename': u'predicted_gbc.csv', u'accuracy_score': u'0.69184', u'_id': u'576a64f30892270f002284f2', u'metric': u'LOGLOSS', u'created': u'2016-06-22T10:14:12.531Z'}], u'email': u'XXX@XXX.XXX', u'badges': [], u'last_logged_in': u'2016-08-24T18:33:10.742Z'}
 ```
+
+## Upload
+1.
+```
+requests.post('https://api.numer.ai/upload/auth', headers={'Authorization':'Bearer XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX'}).json()
+```
+returns
+```
+{u'url': u'$AWS_URL', u'signedRequest': u'$SIGNED_REQUEST', u'filename': u'$FILENAME'}
+```
+
+2.
+```
+requests.put('$AWS_PATH' …)
+```
+
+3.
+```
+requests.post('https://api.numer.ai/submissions
+```
