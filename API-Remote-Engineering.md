@@ -68,7 +68,7 @@ Note: the Amazon S3 part seems to look a lot like this: https://gist.github.com/
 
 1. Authorize Upload
 ```
-requests.post('https://api.numer.ai/upload/auth', data={'filename': 'XY', 'mimetype': '???'}, headers={'Authorization':'Bearer XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX'}).json()
+res = requests.post('https://api.numer.ai/upload/auth', data={'filename': 'XY', 'mimetype': 'text/csv'}, headers={'Authorization':'Bearer XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX'}).json()
 ```
 (probably `text/csv` as mimetype)
 
@@ -77,15 +77,18 @@ requests.post('https://api.numer.ai/upload/auth', data={'filename': 'XY', 'mimet
 {u'url': u'$AWS_URL', u'signedRequest': u'$SIGNED_REQUEST', u'filename': u'$FILENAME'}
 ```
 
-2. Upload to AWS bucket.
+2. Upload to AWS bucket. (Not working yet, receiving either `SignatureDoesNotMatch` or `NotImplemented` errors.)
 ```
-requests.put('$AWS_PATH' …)
+with open('/Users/foobar/Documents/Development/numerflow/24_08_2016_Bernoulli_NB__a_0_64__bin_0_23.csv', 'rb') as fp:
+    res = requests.put(req['signedRequest'], data=fp, headers={'Referer': 'https://numer.ai', 'Origin':'https://numer.ai', 'x-amz-acl': 'public-read', 'Content-Type': 'text/csv'})
+    print res.text
 ```
 
 3. Submit predictions
 ```
-requests.post('https://api.numer.ai/submissions', data={'competition_id': 'X', })
+requests.post('https://api.numer.ai/submissions', data={'competition_id': 'X', 'dataset_id': 'X…X', 'filename': 'foo.csv'})
 ```
+
 this is how it looks in the js:
 ```
 JSON.stringify({
