@@ -95,6 +95,36 @@ x-amz-acl:bucket-owner-full-control
 /numerai-production-uploads/rogue/XXXXXXXXXXXX-24_08_2016_Bernoulli_NB__a_0_64__bin_0_23.csv</StringToSign><SignatureProvided>XXXXXXXXXXXXXXXXXX/XXXXXXXX=</SignatureProvided><StringToSignBytes>50 55 54 0a 0a 74 65 78 74 2f 63 73 76 0a 31 34 37 32 30 37 31 35 37 38 0a 78 2d 61 6d 7a 2d 61 63 6c 3a 62 75 63 6b 65 74 2d 6f 77 6e 65 72 2d 66 75 6c 6c 2d 63 6f 6e 74 72 6f 6c 0a 2f 6e 75 6d 65 72 61 69 2d 70 72 6f 64 75 63 74 69 6f 6e 2d 75 70 6c 6f 61 64 73 2f 72 6f 67 75 65 2f 68 37 49 39 4c 45 61 6b 78 45 6c 46 2d 32 34 5f 30 38 5f 32 30 31 36 5f 42 65 72 6e 6f 75 6c 6c 69 5f 4e 42 5f 5f 61 5f 30 5f 36 34 5f 5f 62 69 6e 5f 30 5f 32 33 2e 63 73 76</StringToSignBytes><RequestId>XXXXXXXXXXXXXXXX</RequestId><HostId>XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/XXXXXXXXXXXXXXXXXXXXXX=</HostId></Error>
 ```
 
+I'm not quite sure why this fails, as the following, simple curl example shows it can work:
+```
+curl -X PUT --upload-file data/24_08_2016_Bernoulli_NB__a_0_64__bin_0_23.csv  'https://numerai-production-uploads.s3-us-west-1.amazonaws.com/rogue/XXXXXXXXXXXX-24_08_2016_Bernoulli_NB__a_0_64__bin_0_23.csv?AWSAccessKeyId= XXXXXXXXXXXXXXXXXXXX&Expires=1472072086&Signature=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX&x-amz-acl=bucket-owner-full-control' -v
+*   Trying 54.231.236.20...
+* Connected to numerai-production-uploads.s3-us-west-1.amazonaws.com (54.231.236.20) port 443 (#0)
+* TLS 1.2 connection using TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+* Server certificate: *.s3-us-west-1.amazonaws.com
+* Server certificate: DigiCert Baltimore CA-2 G2
+* Server certificate: Baltimore CyberTrust Root
+> PUT /rogue/XXXXXXXXXXXX-24_08_2016_Bernoulli_NB__a_0_64__bin_0_23.csv?AWSAccessKeyId= XXXXXXXXXXXXXXXXXXXX&Expires=1472072086&Signature=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX&x-amz-acl=bucket-owner-full-control HTTP/1.1
+> Host: numerai-production-uploads.s3-us-west-1.amazonaws.com
+> User-Agent: curl/7.43.0
+> Accept: */*
+> Content-Length: 741965
+> Expect: 100-continue
+>
+< HTTP/1.1 100 Continue
+* We are completely uploaded and fine
+< HTTP/1.1 200 OK
+< x-amz-id-2: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+< x-amz-request-id: XXXXXXXXXXXXXXXX
+< Date: Wed, 24 Aug 2016 20:54:23 GMT
+< x-amz-version-id: 8NsSB.0UX0dLaRKCuc4_mx07jzexzxTm
+< ETag: "da9d431035bd68cf7e483317dd8b1266"
+< Content-Length: 0
+< Server: AmazonS3
+<
+* Connection #0 to host numerai-production-uploads.s3-us-west-1.amazonaws.com left intact
+```
+
 3. Submit predictions
 ```
 requests.post('https://api.numer.ai/submissions', data={'competition_id': 'X', 'dataset_id': 'X…X', 'filename': 'foo.csv'})
