@@ -163,6 +163,8 @@ The second result:
 <Error><Code>NotImplemented</Code><Message>A header you provided implies functionality that is not implemented</Message><Header>Transfer-Encoding</Header><RequestId>XXXXXXXXXXXXXXXX</RequestId><HostId>g0qROMYORHDueGfcUGbxXY6vdIzrivLTyu9J7w2x+TX1Kv5qRwuJkrX1TkWogamvtifwZyl/Z08=</HostId></Error>
 ```
 
+**Solution:** Don't send any headers besides `Content-Length` for the request to S3. See `ApiController.py` for more information.
+
 3. Submit predictions
 ```
 requests.post('https://api.numer.ai/submissions', data={'competition_id': 'X', 'dataset_id': 'X…X', 'filename': 'foo.csv'})
