@@ -125,6 +125,31 @@ curl -X PUT --upload-file data/24_08_2016_Bernoulli_NB__a_0_64__bin_0_23.csv  'h
 * Connection #0 to host numerai-production-uploads.s3-us-west-1.amazonaws.com left intact
 ```
 
+#### Header Comparison
+request:
+```
+> Access-Control-Allow-Origin: *
+> Access-Control-Allow-Methods PUT
+> Access-Control-Max-Age: 500
+> Vary', 'Origin, Access-Control-Request-Headers, Access-Control-Request-Method
+> x-amz-request-id: 4B29B267AD887391
+> x-amz-id-2: uengmV8JZSwQ4eaWSoTuzW54NaH60KGUppCuEH/BbDluv9WbeOp/U/TfU0vqj6M5SLdJJIrGY1s=
+> Content-Type: application/xml
+> Transfer-Encoding', 'chunked'), ('Date', 'Sat, 27 Aug 2016 10:30:01 GMT
+> Connection: close
+> Server: AmazonS3
+```
+
+curl:
+```
+> PUT /rogue/XXXXXXXXXXXX-24_08_2016_Bernoulli_NB__a_0_64__bin_0_23.csv?AWSAccessKeyId= XXXXXXXXXXXXXXXXXXXX&Expires=1472072086&Signature=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX&x-amz-acl=bucket-owner-full-control HTTP/1.1
+> Host: numerai-production-uploads.s3-us-west-1.amazonaws.com
+> User-Agent: curl/7.43.0
+> Accept: */*
+> Content-Length: 741965
+> Expect: 100-continue
+```
+
 The second result:
 ```
 >>> with open('/Users/nexus/Documents/Development/numerflow/24_08_2016_Bernoulli_NB__a_0_64__bin_0_23.csv', 'rb') as fp:
