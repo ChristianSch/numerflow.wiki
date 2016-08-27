@@ -129,13 +129,14 @@ curl -X PUT --upload-file data/24_08_2016_Bernoulli_NB__a_0_64__bin_0_23.csv  'h
 request:
 ```
 > Access-Control-Allow-Origin: *
-> Access-Control-Allow-Methods PUT
+> Access-Control-Allow-Methods: PUT
 > Access-Control-Max-Age: 500
-> Vary', 'Origin, Access-Control-Request-Headers, Access-Control-Request-Method
+> Vary: Origin, Access-Control-Request-Headers, Access-Control-Request-Method
 > x-amz-request-id: 4B29B267AD887391
 > x-amz-id-2: uengmV8JZSwQ4eaWSoTuzW54NaH60KGUppCuEH/BbDluv9WbeOp/U/TfU0vqj6M5SLdJJIrGY1s=
 > Content-Type: application/xml
-> Transfer-Encoding', 'chunked'), ('Date', 'Sat, 27 Aug 2016 10:30:01 GMT
+> Transfer-Encoding: chunked
+> Date: Sat, 27 Aug 2016 10:30:01 GMT
 > Connection: close
 > Server: AmazonS3
 ```
